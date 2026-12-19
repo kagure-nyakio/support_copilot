@@ -1,11 +1,11 @@
 from sqlalchemy.dialects.postgresql import insert
 from sqlmodel import Session, select
 
-from app.models import SampleItem, SampleItemCreate
+from support_copilot.sample.models import SampleItem, SampleItemCreate
 
 
-def create_item(*, session: Session, item: SampleItemCreate) -> SampleItem:
-    item = SampleItem.model_validate(item)
+def create_item(*, session: Session, item_in: SampleItemCreate) -> SampleItem:
+    item = SampleItem.model_validate(item_in)
 
     session.add(item)
 

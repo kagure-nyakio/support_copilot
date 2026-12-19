@@ -1,11 +1,11 @@
 from collections.abc import Generator
 
 import pytest
-from app.main import app
 from fastapi.testclient import TestClient
 from sqlmodel import Session
 
-from app.core.db import engine, init_db
+from support_copilot.db import engine, init_db
+from support_copilot_web.main import app
 
 
 @pytest.fixture(scope="session", autouse=True)

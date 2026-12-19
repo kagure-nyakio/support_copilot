@@ -3,8 +3,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlmodel import Session
 
-from app.api.main import api_router
-from app.core.db import engine, init_db
+from support_copilot.db import engine, init_db
+from support_copilot_web.routers.api import api_router
 
 
 @asynccontextmanager

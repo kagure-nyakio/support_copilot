@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import PostgresDsn, RedisDsn, SecretStr, computed_field
+from pydantic import PostgresDsn, SecretStr, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,8 +21,7 @@ class Settings(BaseSettings):
     POSTGRES_USER: str = "postgres"
     POSTGRES_PASSWORD: SecretStr
 
-    @computed_field
-    @property
+    @computed_field  # type: ignore[prop-decorator]
     def SQLALCHEMY_DATABASE_URI(self) -> PostgresDsn:
         return PostgresDsn.build(
             scheme="postgresql+psycopg",
@@ -33,7 +32,7 @@ class Settings(BaseSettings):
             path=self.POSTGRES_DB,
         )
 
-    REDIS_URL: RedisDsn = "redis://localhost:6379/0"
+    REDIS_URL: str = "redis://localhost:6379/0"
 
 
 settings = Settings()

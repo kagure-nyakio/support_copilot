@@ -3,15 +3,15 @@ from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlmodel import Session, select
 
-from app import ingest_sample
-from app.models import SampleItem
+from support_copilot.sample import ingest as ingest_sample
+from support_copilot.sample.models import SampleItem
 
 
 def test_pgvector_extension_enabled(session: Session) -> None:
-    result = session.exec(
+    result = session.execute(
         text("SELECT extname FROM pg_extension WHERE extname = 'vector'")
     ).first()
-    assert result == "vector"
+    assert result == ("vector",)
 
 
 def test_health_check_endpoint(client: TestClient) -> None:

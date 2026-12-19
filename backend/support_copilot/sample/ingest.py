@@ -5,9 +5,9 @@ from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session
 
-from app import crud
-from app.core.db import engine, init_db
-from app.models import SampleItemCreate
+from support_copilot.db import engine, init_db
+from support_copilot.sample import service as crud
+from support_copilot.sample.models import SampleItemCreate
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

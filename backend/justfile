@@ -1,0 +1,30 @@
+default:
+    @just --list
+
+install:
+    uv sync --frozen
+
+format: install
+    uv run ruff check --fix .
+    uv run ruff format .
+
+lint: install
+    uv run ruff check .
+    uv run ruff format --check .
+
+typecheck: install
+    uv run mypy support_copilot support_copilot_web
+
+deps-check: install
+    uv run deptry support_copilot support_copilot_web
+
+lock-check:
+    uv lock --check
+
+test: install
+    uv run pytest --cov=support_copilot --cov=support_copilot_web --cov-report=term-missing -v
+
+ingest: install
+    uv run python -m support_copilot.sample.ingest
+
+ci: lint typecheck deps-check lock-check test

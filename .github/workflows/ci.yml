@@ -35,13 +35,32 @@ jobs:
       REDIS_URL: ${{ vars.REDIS_URL }}
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
           cache-dependency-glob: "backend/uv.lock"
-      - uses: extractions/setup-just@v2
-      - run: just backend::ci
+
+      - name: Install just
+        uses: extractions/setup-just@v2
+
+      - name: Lock Check
+        run: just backend::lock-check
+
+      - name: Lint & Format Check
+        run: just backend::lint
+
+      - name: Type Check
+        run: just backend::typecheck
+
+      - name: Dependency Check
+        run: just backend::deps-check
+
+      - name: Run Tests
+        run: just backend::test
 
   # deploy:
   #   name: Build & Deploy
